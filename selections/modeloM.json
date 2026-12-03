@@ -1,0 +1,50 @@
+{
+  "quantidade_por_disciplina": {
+    "Matemática": 10,
+    "Física": 10,
+    "Química": 10,
+    "Português": 10,
+    "Literatura": 10,
+    "Inglês": 10
+  },
+  "topicos": {},
+  "dificuldade": {
+    "Matemática": "misto",
+    "Física": "misto",
+    "Química": "misto",
+    "Português": "aleatorio",
+    "Literatura": "aleatorio",
+    "Inglês": "aleatorio"
+  },
+  "anos_por_disciplina": {},
+  "tipos_por_disciplina": {
+    "Matemática": ["discursiva", "objetiva"],
+    "Física": ["discursiva", "objetiva"],
+    "Química": ["discursiva", "objetiva"],
+    "Português": ["discursiva", "objetiva"],
+    "Literatura": ["discursiva", "objetiva"],
+    "Inglês": ["discursiva", "objetiva"]
+  },
+  "instituicoes_pesos": {
+    "ITA": 5,
+    "IME": 4,
+    "AFA": 3,
+    "Escola Naval": 2,
+    "EsPCEx": 2,
+    "EFOMM": 2,
+    "FUVEST (USP)": 2,
+    "INSPER": 2,
+    "EEAR": 1,
+    "ESA": 1,
+    "UFPR": 2,
+    "UFRGS": 2
+  },
+  "dificuldade_fonte_map": {
+    "1": "facil",
+    "2": "intermediaria",
+    "3": "dificil",
+    "4": "muito_dificil"
+  },
+  "excluir_questoes_usadas": true,
+  "semente": 42
+}

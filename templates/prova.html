@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova {{ prova_id }}</title>
+  <style>
+    @page { size: A4; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f1f3f5; color: #20242a; font-family: Arial, "Cambria Math", "STIX Two Math", "DejaVu Sans", sans-serif; font-size: 9pt; line-height: 1.25; }
+    .exam-sheet { max-width: 900px; margin: 24px auto; padding: 24px 28px; background: #fff; box-shadow: 0 2px 14px #00000018; }
+    .exam-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #cbd1d8; margin-bottom: 14px; padding-bottom: 10px; column-span: all; break-after: avoid-page; page-break-after: avoid; }
+    h1 { margin: 0 0 4px; font-size: 18pt; }
+    .metadata { color: #59636f; font-size: 8pt; }
+    .print-button { flex: 0 0 auto; border: 0; border-radius: 5px; padding: 9px 14px; background: #245c91; color: #fff; font-size: 9pt; font-weight: bold; cursor: pointer; }
+    .print-button:hover { background: #174875; }
+    .questions { column-count: 2; column-gap: 22px; column-rule: 1px solid #d8dde3; }
+    .question { display: inline-block; width: 100%; margin: 0 0 4px; break-inside: avoid; page-break-inside: avoid; }
+    .question-heading { background: #f0f2f4; border-top: 1px solid #c5cbd2; margin-bottom: 4px; padding: 3px 6px; font-size: 8.5pt; line-height: 1.2; font-weight: bold; }
+    .prompt { text-align: justify; overflow-wrap: anywhere; }
+    img { max-width: 100% !important; height: auto !important; vertical-align: middle; }
+    img.formula { display: inline-block; vertical-align: middle; }
+    sup, sub, math { font-family: "Cambria Math", "STIX Two Math", "DejaVu Sans", serif; }
+    .prompt img { break-inside: avoid; }
+    table { max-width: 100%; border-collapse: collapse; font-size: 8pt; }
+    th, td { padding: 0.5mm 0.8mm; }
+    .alternatives { margin-top: 4px; }
+    .alternative { display: flex; gap: 5px; margin: 3px 0; line-height: 1.2; break-inside: avoid; }
+    .letter { flex: 0 0 18px; font-weight: bold; }
+    p { margin: 0 0 3px; }
+    @media screen and (max-width: 650px) {
+      .exam-sheet { margin: 0; padding: 16px; }
+      .exam-header { align-items: flex-start; }
+      .questions { column-count: 1; }
+    }
+    @media print {
+      body { background: #fff; }
+      .exam-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+      .exam-header { margin-bottom: 6px; padding-bottom: 5px; }
+      .exam-header h1 { font-size: 16pt; }
+      .questions > .question:first-of-type { break-before: avoid-page; page-break-before: avoid; }
+      .print-button { display: none !important; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="exam-sheet">
+    <main class="questions">
+    <header class="exam-header">
+      <div>
+        <h1>Simulado com {{ questoes|length }} Questões</h1>
+        <div class="metadata">ID: {{ prova_id }} · Gerada em {{ criada_em.strftime("%d/%m/%Y %H:%M UTC") }} · {{ questoes|length }} questões</div>
+      </div>
+      <button class="print-button" type="button" onclick="window.print()">Imprimir prova</button>
+    </header>
+      {% for question in questoes %}
+      <article class="question">
+        <div class="question-heading">
+          Questão {{ question.numero }}
+          {% if question.disciplina %} · {{ question.disciplina }}{% endif %}
+          · {{ question.instituicao }}{% if question.ano %} {{ question.ano }}{% endif %}
+        </div>
+        <div class="prompt">{{ question.enunciado|safe }}</div>
+        {% if question.alternativas %}
+        <div class="alternatives">
+          {% for alternative in question.alternativas %}
+          <div class="alternative"><span class="letter">{{ alternative.letra }})</span><div>{{ alternative.html|safe }}</div></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </main>
+  </div>
+</body>
+</html>
